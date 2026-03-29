@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Wishlist - RiseStore</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body { font-family: 'Segoe UI', sans-serif; }
+.product-card:hover {
+    transform: translateY(-5px);
+    transition: 0.3s;
+}
+</style>
+
+</head>
+
+<body class="bg-gray-100">
+
+<!-- HEADER -->
+<div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-4 flex justify-between items-center">
+<h1 class="text-2xl font-bold">
+<i class="fas fa-heart"></i> My Wishlist
+</h1>
+
+<button onclick="goHome()" class="bg-white text-blue-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-200">
+<i class="fas fa-home"></i> Home
+</button>
+</div>
+
+<!-- WISHLIST ITEMS -->
+<div class="container mx-auto px-4 py-8">
+<div id="wishlistContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+</div>
+</div>
+
+<script>
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+const container = document.getElementById("wishlistContainer");
+
+function loadWishlist() {
+    container.innerHTML = "";
+
+    if (wishlist.length === 0) {
+        container.innerHTML = `
+        <div class="col-span-full text-center py-16">
+            <i class="fas fa-heart text-gray-300 text-6xl mb-4"></i>
+            <p class="text-gray-500 text-xl">Your wishlist is empty</p>
+        </div>
+        `;
+        return;
+    }
+
+    wishlist.forEach(product => {
+        container.innerHTML += `
+        <div class="bg-white p-4 rounded-xl shadow product-card">
+            <img src="${product.image}" class="w-full h-48 object-cover rounded-lg mb-3">
+            <h3 class="font-bold text-lg mb-2">${product.name}</h3>
+            <p class="text-green-600 font-semibold mb-2">₹${product.price.toLocaleString()}</p>
+
+            <div class="flex justify-between">
+                <button onclick="removeItem(${product.id})"
+                class="bg-red-500 text-white px-3 py-2 rounded-lg hover:bg-red-600">
+                <i class="fas fa-trash"></i>
+                </button>
+
+                <button onclick="addToCart(${product.id})"
+                class="bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700">
+                <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+        </div>
+        `;
+    });
+}
+
+function removeItem(id) {
+    wishlist = wishlist.filter(item => item.id !== id);
+    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+    loadWishlist();
+}
+
+function addToCart(id) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const product = wishlist.find(p => p.id === id);
+
+    const existing = cart.find(p => p.id === id);
+
+    if (existing) {
+        existing.qty++;
+    } else {
+        cart.push({...product, qty:1});
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Added to cart!");
+}
+
+function goHome() {
+    window.location.href = "index.html";
+}
+
+loadWishlist();
+</script>
+
+</body>
+</html>

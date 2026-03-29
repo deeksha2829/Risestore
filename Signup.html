@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+  background: linear-gradient(135deg, #667eea, #764ba2, #ff758c);
+  background-size: 300% 300%;
+  animation: gradientMove 8s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.card {
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.glow {
+  box-shadow: 0 0 25px rgba(255,255,255,0.3);
+}
+
+/* Success animation */
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.success-box {
+  animation: pop 0.5s ease forwards;
+}
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center relative">
+
+<!-- 🏠 HOME BUTTON -->
+<a href="index.html" 
+class="fixed top-6 right-8 bg-white/20 backdrop-blur-lg border border-white/30 
+text-white px-5 py-2 rounded-full shadow-lg hover:scale-110 hover:bg-white/30 
+transition duration-300 flex items-center gap-2 glow">
+🏠 Home
+</a>
+
+<!-- SIGNUP CARD -->
+<div id="card" class="card float bg-white/90 backdrop-blur-xl p-8 rounded-3xl shadow-2xl w-[380px]">
+
+<h2 class="text-3xl font-bold text-center text-gray-800 mb-6">
+Create Account
+</h2>
+
+<form id="signupForm" class="space-y-4">
+
+<div>
+<input type="text" id="name" placeholder="Full Name"
+class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 outline-none">
+<p class="text-red-500 text-sm hidden" id="nameError">Enter valid name</p>
+</div>
+
+<div>
+<input type="email" id="email" placeholder="Email ID"
+class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 outline-none">
+<p class="text-red-500 text-sm hidden" id="emailError">Invalid email</p>
+</div>
+
+<div>
+<input type="text" id="phone" placeholder="Phone Number"
+class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 outline-none">
+<p class="text-red-500 text-sm hidden" id="phoneError">Invalid phone number</p>
+</div>
+
+<div>
+<input type="text" placeholder="Username (optional)"
+class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 outline-none">
+</div>
+
+<div class="relative">
+<input type="password" id="password" placeholder="Password"
+class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 outline-none">
+<span onclick="togglePassword('password')" 
+class="absolute right-4 top-3 cursor-pointer text-gray-600 text-lg">👁</span>
+<p class="text-red-500 text-sm hidden" id="passError">
+Must contain uppercase, number & special character
+</p>
+</div>
+
+<div class="relative">
+<input type="password" id="confirmPassword" placeholder="Confirm Password"
+class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500 outline-none">
+<span onclick="togglePassword('confirmPassword')" 
+class="absolute right-4 top-3 cursor-pointer text-gray-600 text-lg">👁</span>
+<p class="text-red-500 text-sm hidden" id="confirmError">Passwords do not match</p>
+</div>
+
+<button type="submit"
+class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 rounded-lg font-semibold hover:scale-105 transition shadow-lg">
+Sign Up
+</button>
+
+<p class="text-center text-gray-700">
+Already have an account?
+<a href="Login.html" class="text-purple-600 font-semibold hover:underline">Login</a>
+</p>
+
+</form>
+</div>
+
+<!-- SUCCESS POPUP -->
+<div id="successPopup" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center">
+  <div class="bg-white p-8 rounded-2xl text-center success-box shadow-2xl">
+    <h2 class="text-2xl font-bold text-green-600 mb-2">🎉 Success!</h2>
+    <p class="text-gray-700">Account Created Successfully</p>
+  </div>
+</div>
+
+<script>
+// 3D Tilt Effect
+const card = document.getElementById("card");
+
+document.addEventListener("mousemove", (e) => {
+  const x = (window.innerWidth / 2 - e.clientX) / 25;
+  const y = (window.innerHeight / 2 - e.clientY) / 25;
+  card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+});
+
+document.addEventListener("mouseleave", () => {
+  card.style.transform = "rotateY(0deg) rotateX(0deg)";
+});
+
+// Toggle password
+function togglePassword(id) {
+  const input = document.getElementById(id);
+  input.type = input.type === "password" ? "text" : "password";
+}
+
+// Regex
+const emailRegex = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+const phoneRegex = /^[0-9]{10}$/;
+const passRegex = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*])/;
+
+// Validation
+document.getElementById("name").addEventListener("input", e => {
+  toggleError("nameError", e.target.value.length < 3);
+});
+
+document.getElementById("email").addEventListener("input", e => {
+  toggleError("emailError", !emailRegex.test(e.target.value));
+});
+
+document.getElementById("phone").addEventListener("input", e => {
+  toggleError("phoneError", !phoneRegex.test(e.target.value));
+});
+
+document.getElementById("password").addEventListener("input", e => {
+  toggleError("passError", !passRegex.test(e.target.value));
+});
+
+document.getElementById("confirmPassword").addEventListener("input", () => {
+  const pass = document.getElementById("password").value;
+  const confirm = document.getElementById("confirmPassword").value;
+  toggleError("confirmError", pass !== confirm);
+});
+
+function toggleError(id, condition) {
+  document.getElementById(id).classList.toggle("hidden", !condition);
+}
+
+// Submit with success animation
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const phone = document.getElementById("phone").value;
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirmPassword").value;
+
+  if (
+    name.length < 3 ||
+    !emailRegex.test(email) ||
+    !phoneRegex.test(phone) ||
+    !passRegex.test(password) ||
+    password !== confirm
+  ) {
+    alert("Please fix errors before submitting!");
+  } else {
+    document.getElementById("successPopup").classList.remove("hidden");
+
+    setTimeout(() => {
+      window.location.href = "Login.html";
+    }, 2000);
+  }
+});
+</script>
+
+</body>
+</html>

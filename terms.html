@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms & Conditions - RiseStore</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* BACKGROUND */
+body {
+    background: radial-gradient(circle at top, #1e293b, #020617);
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+}
+
+/* FLOATING BLOBS */
+.blob {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.4;
+    animation: float 10s infinite alternate;
+}
+
+.blob1 { background: #6366f1; top: 10%; left: 10%; }
+.blob2 { background: #22c55e; bottom: 10%; right: 10%; animation-delay: 2s; }
+
+@keyframes float {
+    from { transform: translateY(0px); }
+    to { transform: translateY(40px); }
+}
+
+/* PROGRESS BAR */
+#progressBar {
+    position: fixed;
+    top: 0;
+    height: 5px;
+    background: linear-gradient(to right, #6366f1, #22c55e);
+    width: 0%;
+    z-index: 999;
+}
+
+/* GLASS CARD */
+.glass {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px;
+    transition: 0.4s;
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+/* SHOW ANIMATION */
+.glass.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* HOVER GLOW */
+.glass:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 0 25px rgba(99,102,241,0.6);
+}
+
+/* BUTTON GLOW */
+.glow-btn {
+    background: linear-gradient(45deg, #6366f1, #22c55e);
+    transition: 0.3s;
+}
+.glow-btn:hover {
+    box-shadow: 0 0 20px #6366f1;
+    transform: scale(1.05);
+}
+
+.section-title {
+    color: #38bdf8;
+}
+
+</style>
+</head>
+
+<body class="text-white">
+
+<!-- BLOBS -->
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+<!-- PROGRESS BAR -->
+<div id="progressBar"></div>
+
+<!-- HOME BUTTON -->
+<button onclick="goHome()" 
+class="fixed top-5 right-5 bg-white text-black px-4 py-2 rounded-full shadow hover:scale-105">
+🏠 Home
+</button>
+
+<div class="container mx-auto px-4 py-12 max-w-5xl">
+
+<!-- HEADER -->
+<div class="text-center mb-12">
+<h1 class="text-5xl font-bold mb-3">📜 Terms & Conditions</h1>
+<p class="text-gray-300 text-lg">Experience safe, secure, and transparent shopping with RiseStore</p>
+</div>
+
+<!-- CONTENT -->
+<div class="space-y-6">
+
+<div class="glass">
+<h2 class="section-title text-xl mb-2">👤 User Agreement</h2>
+<p class="text-gray-300">By using RiseStore, you agree to provide accurate details and maintain account security.</p>
+</div>
+
+<div class="glass">
+<h2 class="section-title text-xl mb-2">💳 Payments & Billing</h2>
+<p class="text-gray-300">All payments are encrypted and securely processed. Fraudulent transactions are strictly prohibited.</p>
+</div>
+
+<div class="glass">
+<h2 class="section-title text-xl mb-2">🚚 Delivery & Logistics</h2>
+<p class="text-gray-300">We partner with trusted logistics providers to ensure timely delivery.</p>
+</div>
+
+<div class="glass">
+<h2 class="section-title text-xl mb-2">🔁 Returns & Refunds</h2>
+<p class="text-gray-300">Easy return process with quick refunds for eligible products.</p>
+</div>
+
+<div class="glass">
+<h2 class="section-title text-xl mb-2">🔐 Data Protection</h2>
+<p class="text-gray-300">We follow strict data privacy measures to protect user information.</p>
+</div>
+
+<div class="glass">
+<h2 class="section-title text-xl mb-2">⚠️ Misuse Policy</h2>
+<p class="text-gray-300">Any misuse or illegal activity will result in immediate account suspension.</p>
+</div>
+
+<div class="glass">
+<h2 class="section-title text-xl mb-2">⚖️ Legal Compliance</h2>
+<p class="text-gray-300">All operations comply with applicable laws and regulations.</p>
+</div>
+
+<div class="glass">
+<h2 class="section-title text-xl mb-2">📞 Support</h2>
+<p class="text-gray-300">Our support team is available 24/7 for assistance.</p>
+</div>
+
+</div>
+
+<!-- ACCEPT -->
+<div class="glass mt-10 text-center">
+
+<label class="flex items-center justify-center space-x-3 mb-5">
+<input type="checkbox" id="acceptTerms" class="w-5 h-5">
+<span>I accept the Terms & Conditions</span>
+</label>
+
+<button id="acceptBtn" onclick="acceptTerms()" 
+class="glow-btn px-6 py-3 rounded-full opacity-50 cursor-not-allowed">
+Accept & Continue
+</button>
+
+<p id="successMsg" class="mt-4 text-green-400 hidden">✅ Terms Accepted Successfully!</p>
+
+</div>
+
+<!-- FOOTER -->
+<div class="text-center mt-10 text-gray-400">
+<p>© 2026 RiseStore</p>
+</div>
+
+</div>
+
+<script>
+
+// HOME
+function goHome(){
+    window.location.href="index.html";
+}
+
+// ENABLE BUTTON
+document.getElementById("acceptTerms").addEventListener("change", function(){
+    let btn=document.getElementById("acceptBtn");
+    if(this.checked){
+        btn.classList.remove("opacity-50","cursor-not-allowed");
+    } else {
+        btn.classList.add("opacity-50","cursor-not-allowed");
+    }
+});
+
+// ACCEPT
+function acceptTerms(){
+    if(!document.getElementById("acceptTerms").checked){
+        alert("Please accept terms first!");
+        return;
+    }
+    document.getElementById("successMsg").classList.remove("hidden");
+
+    setTimeout(()=>{
+        window.location.href="index.html";
+    },2000);
+}
+
+// PROGRESS
+window.onscroll = ()=>{
+    let scrollTop=document.documentElement.scrollTop;
+    let height=document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let percent=(scrollTop/height)*100;
+    document.getElementById("progressBar").style.width=percent+"%";
+};
+
+// ANIMATION
+const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+});
+
+document.querySelectorAll(".glass").forEach(el=>observer.observe(el));
+
+</script>
+
+</body>
+</html>

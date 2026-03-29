@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RiseStore - Shop Everything You Need</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+body { font-family: 'Inter', sans-serif; }
+.gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+.gradient-orange { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+.gradient-green { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+.product-card { transition: all 0.3s ease; }
+.product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+.badge-discount { background: linear-gradient(135deg, #ff6b6b, #ee5a6f); }
+.badge-new { background: linear-gradient(135deg, #51cf66, #37b24d); }
+.active-category { background: linear-gradient(to bottom right, #eff6ff, #f3e8ff); }
+@keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+.cart-slide-in { animation: slideInRight 0.3s ease-out; }
+.skeleton { background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: loading 1.5s infinite; }
+@keyframes loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.rating-stars { color: #ffa500; }
+</style>
+</head>
+
+<body class="bg-gray-50">
+
+<!-- TOP HEADER BAR -->
+<div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm py-2">
+<div class="container mx-auto px-4 flex justify-between items-center">
+<div class="flex items-center space-x-4">
+<span><i class="fas fa-truck"></i> Free Shipping on Orders Over ₹999</span>
+<span><i class="fas fa-shield-alt"></i> 100% Secure Payment</span>
+</div>
+<div class="flex items-center space-x-4">
+<span onclick="window.location.href='support.html'" class="cursor-pointer hover:underline">
+  <i class="fas fa-headset"></i> 24/7 Support
+</span>
+<span onclick="goToAccount()" class="cursor-pointer hover:text-yellow-300 transition">
+  <i class="fas fa-user-circle"></i> My Account
+</span>
+</div>
+</div>
+</div>
+
+<!-- MAIN NAVBAR -->
+<nav class="bg-white shadow-lg sticky top-0 z-50">
+<div class="container mx-auto px-4">
+<div class="flex justify-between items-center py-4">
+<!-- Logo -->
+<div class="flex items-center">
+<h1 class="text-3xl font-extrabold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+<i class="fas fa-shopping-bag"></i> RiseStore
+</h1>
+</div>
+
+<!-- Search Bar -->
+<div class="flex-1 mx-8">
+<div class="relative">
+<input type="text" id="searchInput" placeholder="Search for products, brands and more..." 
+class="w-full px-6 py-3 border-2 border-gray-200 rounded-full focus:border-blue-500 focus:outline-none" 
+onkeyup="searchProducts()">
+<button class="absolute right-4 top-1/2 transform -translate-y-1/2 text-blue-600">
+<i class="fas fa-search text-xl"></i>
+</button>
+</div>
+</div>
+
+<!-- Right Menu -->
+<div class="flex items-center space-x-6">
+<button onclick="window.location.href='Login.html'" class="flex flex-col items-center hover:text-blue-600 transition">
+<i class="fas fa-user text-xl"></i>
+<span class="text-xs mt-1">Login</span>
+</button>
+<button onclick="toggleWishlist()" class="flex flex-col items-center hover:text-red-500 transition relative">
+<i class="fas fa-heart text-xl"></i>
+<span class="text-xs mt-1">Wishlist</span>
+<span id="wishlistCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+</button>
+<button onclick="openCart()" class="flex flex-col items-center hover:text-blue-600 transition relative">
+<i class="fas fa-shopping-cart text-xl"></i>
+<span class="text-xs mt-1">Cart</span>
+<span id="cartCount" class="absolute -top-2 -right-2 bg-blue-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+</button>
+</div>
+</div>
+</div>
+</nav>
+
+<!-- CATEGORY BAR -->
+<div class="bg-white border-b shadow-sm sticky top-16 z-40">
+<div class="container mx-auto px-4">
+<div class="flex items-center justify-center space-x-4 md:space-x-8 py-4 overflow-x-auto">
+<button onclick="filterProducts('all')" class="category-btn active-category flex flex-col items-center px-6 py-2 rounded-xl hover:bg-gradient-to-br hover:from-blue-50 hover:to-purple-50 transition whitespace-nowrap group">
+<div class="bg-gradient-to-br from-blue-500 to-blue-600 w-14 h-14 rounded-full flex items-center justify-center mb-2 group-hover:scale-110 transition shadow-lg">
+<i class="fas fa-th-large text-white text-xl"></i>
+</div>
+<span class="font-semibold text-gray-700 text-sm">All</span>
+</button>
+<button onclick="filterProducts('electronics')" class="category-btn flex flex-col items-center px-6 py-2 rounded-xl hover:bg-gradient-to-br hover:from-purple-50 hover:to-pink-50 transition whitespace-nowrap group">
+<div class="bg-gradient-to-br from-purple-500 to-purple-600 w-14 h-14 rounded-full flex items-center justify-center mb-2 group-hover:scale-110 transition shadow-lg">
+<i class="fas fa-laptop text-white text-xl"></i>
+</div>
+<span class="font-semibold text-gray-700 text-sm">Electronics</span>
+</button>
+<button onclick="filterProducts('fashion')" class="category-btn flex flex-col items-center px-6 py-2 rounded-xl hover:bg-gradient-to-br hover:from-pink-50 hover:to-red-50 transition whitespace-nowrap group">
+<div class="bg-gradient-to-br from-pink-500 to-pink-600 w-14 h-14 rounded-full flex items-center justify-center mb-2 group-hover:scale-110 transition shadow-lg">
+<i class="fas fa-tshirt text-white text-xl"></i>
+</div>
+<span class="font-semibold text-gray-700 text-sm">Fashion</span>
+</button>
+<button onclick="filterProducts('accessories')" class="category-btn flex flex-col items-center px-6 py-2 rounded-xl hover:bg-gradient-to-br hover:from-green-50 hover:to-teal-50 transition whitespace-nowrap group">
+<div class="bg-gradient-to-br from-green-500 to-green-600 w-14 h-14 rounded-full flex items-center justify-center mb-2 group-hover:scale-110 transition shadow-lg">
+<i class="fas fa-gem text-white text-xl"></i>
+</div>
+<span class="font-semibold text-gray-700 text-sm">Accessories</span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- HERO BANNER -->
+<div class="gradient-bg py-16 px-4">
+<div class="container mx-auto">
+<div class="flex flex-col md:flex-row items-center justify-between">
+<div class="text-white md:w-1/2 mb-8 md:mb-0">
+<h2 class="text-5xl font-bold mb-4">Mega Sale!</h2>
+<p class="text-2xl mb-2">Up to 70% OFF</p>
+<p class="text-xl mb-6 opacity-90">On Electronics & Fashion</p>
+<button class="bg-white text-purple-600 px-8 py-3 rounded-full font-bold hover:bg-yellow-400 hover:text-white transition text-lg">
+Shop Now <i class="fas fa-arrow-right ml-2"></i>
+</button>
+</div>
+<div class="md:w-1/2 text-center">
+<div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 inline-block">
+<i class="fas fa-tags text-yellow-300 text-9xl"></i>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- DEALS SECTION -->
+<div class="container mx-auto px-4 py-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="gradient-green rounded-xl p-6 text-white flex items-center justify-between">
+<div>
+<h3 class="text-2xl font-bold">Free Delivery</h3>
+<p class="opacity-90">On orders above ₹999</p>
+</div>
+<i class="fas fa-shipping-fast text-5xl opacity-80"></i>
+</div>
+<div class="gradient-orange rounded-xl p-6 text-white flex items-center justify-between">
+<div>
+<h3 class="text-2xl font-bold">Best Deals</h3>
+<p class="opacity-90">Up to 70% discount</p>
+</div>
+<i class="fas fa-gift text-5xl opacity-80"></i>
+</div>
+<div class="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-xl p-6 text-white flex items-center justify-between">
+<div>
+<h3 class="text-2xl font-bold">Safe Payment</h3>
+<p class="opacity-90">100% secure checkout</p>
+</div>
+<i class="fas fa-lock text-5xl opacity-80"></i>
+</div>
+</div>
+</div>
+
+<!-- PRODUCTS SECTION -->
+<div class="container mx-auto px-4 py-8">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-3xl font-bold text-gray-800">
+<i class="fas fa-fire text-orange-500"></i> Hot Deals For You
+</h2>
+<select class="px-4 py-2 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-blue-500" onchange="sortProducts(this.value)">
+<option value="default">Sort By</option>
+<option value="price-low">Price: Low to High</option>
+<option value="price-high">Price: High to Low</option>
+<option value="name">Name: A to Z</option>
+</select>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="productContainer">
+<!-- Products will be loaded here -->
+</div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div id="productModal" class="hidden fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center z-50 p-4">
+<div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+<div class="relative">
+<button onclick="closeModal()" class="absolute top-4 right-4 bg-white rounded-full w-10 h-10 flex items-center justify-center shadow-lg hover:bg-gray-100 z-10">
+<i class="fas fa-times text-xl"></i>
+</button>
+<img id="modalImage" class="w-full h-96 object-cover rounded-t-2xl">
+</div>
+<div class="p-6">
+<div class="flex items-start justify-between mb-4">
+<div>
+<h2 id="modalName" class="text-3xl font-bold text-gray-800 mb-2"></h2>
+<div class="flex items-center mb-2">
+<div class="rating-stars">
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="far fa-star"></i>
+</div>
+<span class="ml-2 text-gray-600">(4.0/5.0) | 1,234 ratings</span>
+</div>
+</div>
+<button onclick="toggleWishlistItem(currentProductId)" class="text-3xl text-gray-300 hover:text-red-500 transition">
+<i class="far fa-heart"></i>
+</button>
+</div>
+<div class="flex items-baseline mb-4">
+<p id="modalPrice" class="text-4xl font-bold text-green-600"></p>
+<span class="ml-3 text-xl text-gray-400 line-through">₹<span id="modalOriginalPrice"></span></span>
+<span class="ml-3 text-lg text-red-600 font-semibold"><span id="modalDiscount"></span>% OFF</span>
+</div>
+<p id="modalDesc" class="text-gray-600 text-lg mb-6 leading-relaxed"></p>
+<div class="bg-gray-50 p-4 rounded-lg mb-6">
+<h4 class="font-semibold mb-2 text-gray-800">Product Highlights:</h4>
+<ul class="text-gray-600 space-y-1">
+<li><i class="fas fa-check-circle text-green-500 mr-2"></i>1 Year Warranty</li>
+<li><i class="fas fa-check-circle text-green-500 mr-2"></i>7 Days Return Policy</li>
+<li><i class="fas fa-check-circle text-green-500 mr-2"></i>Cash on Delivery Available</li>
+</ul>
+</div>
+<div class="flex space-x-4">
+<button id="modalAddCart" class="flex-1 bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-6 py-4 rounded-lg font-bold text-lg hover:shadow-xl transition">
+<i class="fas fa-shopping-cart mr-2"></i> Add To Cart
+</button>
+<button class="flex-1 bg-gradient-to-r from-orange-500 to-red-500 text-white px-6 py-4 rounded-lg font-bold text-lg hover:shadow-xl transition">
+<i class="fas fa-bolt mr-2"></i> Buy Now
+</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div id="cartSidebar" class="hidden fixed right-0 top-0 w-full md:w-96 h-full bg-white shadow-2xl overflow-y-auto z-50">
+<div class="sticky top-0 bg-white border-b p-6 shadow-sm">
+<div class="flex justify-between items-center">
+<h2 class="text-2xl font-bold text-gray-800">
+<i class="fas fa-shopping-cart text-blue-600"></i> Shopping Cart
+</h2>
+<button onclick="closeCart()" class="text-gray-500 hover:text-gray-800 text-2xl">
+<i class="fas fa-times"></i>
+</button>
+</div>
+</div>
+<div id="cartItems" class="p-6">
+<!-- Cart items will be loaded here -->
+</div>
+<div class="sticky bottom-0 bg-white border-t p-6 shadow-lg">
+<div class="mb-4">
+<div class="flex justify-between mb-2 text-gray-600">
+<span>Subtotal:</span>
+<span>₹<span id="subtotalPrice">0</span></span>
+</div>
+<div class="flex justify-between mb-2 text-gray-600">
+<span>Delivery:</span>
+<span class="text-green-600 font-semibold">FREE</span>
+</div>
+<div class="flex justify-between text-xl font-bold text-gray-800 pt-2 border-t">
+<span>Total:</span>
+<span class="text-blue-600">₹<span id="totalPrice">0</span></span>
+</div>
+</div>
+<button class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-4 rounded-lg font-bold text-lg hover:shadow-xl transition">
+<i class="fas fa-lock mr-2"></i> Proceed to Checkout
+</button>
+<div class="mt-4 text-center">
+<button onclick="clearCart()" class="text-red-500 hover:text-red-700 font-semibold">
+<i class="fas fa-trash mr-2"></i> Clear Cart
+</button>
+</div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-gray-300 mt-16">
+<div class="container mx-auto px-4 py-12">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<div>
+<h3 class="text-white text-xl font-bold mb-4">
+<i class="fas fa-shopping-bag"></i> RiseStore
+</h3>
+<p class="mb-4">Your one-stop shop for all your needs. Quality products at the best prices.</p>
+<div class="flex space-x-4">
+<a href="#" class="hover:text-blue-400"><i class="fab fa-facebook text-2xl"></i></a>
+<a href="#" class="hover:text-blue-400"><i class="fab fa-twitter text-2xl"></i></a>
+<a href="#" class="hover:text-pink-400"><i class="fab fa-instagram text-2xl"></i></a>
+<a href="#" class="hover:text-red-400"><i class="fab fa-youtube text-2xl"></i></a>
+</div>
+</div>
+<div>
+<h4 class="text-white font-bold mb-4">Quick Links</h4>
+<ul class="space-y-2">
+<li><a href="aboutus.html" class="hover:text-white"><i class="fas fa-angle-right mr-2"></i>About Us</a></li>
+<li><a href="support.html" class="hover:text-white"><i class="fas fa-angle-right mr-2"></i>Contact Us</a></li>
+<li><a href="account.html" class="hover:text-white"><i class="fas fa-angle-right mr-2"></i>Track Order</a></li>
+<li><a href="return.html" class="hover:text-white"><i class="fas fa-angle-right mr-2"></i>Returns</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold mb-4">Customer Service</h4>
+<ul class="space-y-2">
+<li><a href="helpcenter.html" class="hover:text-white"><i class="fas fa-angle-right mr-2"></i>Help Center</a></li>
+<li><a href="#" class="hover:text-white"><i class="fas fa-angle-right mr-2"></i>Shipping Info</a></li>
+<li><a href="privacyandpolicy.html" class="hover:text-white"><i class="fas fa-angle-right mr-2"></i>Privacy Policy</a></li>
+<li><a href="terms.html" class="hover:text-white"><i class="fas fa-angle-right mr-2"></i>Terms & Conditions</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold mb-4">Newsletter</h4>
+<p class="mb-4">Subscribe to get special offers and updates!</p>
+<div class="flex">
+<input type="email" placeholder="Your email" class="flex-1 px-4 py-2 rounded-l-lg focus:outline-none text-gray-800">
+<button class="bg-blue-600 px-4 py-2 rounded-r-lg hover:bg-blue-700">
+<i class="fas fa-paper-plane"></i>
+</button>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-700 mt-8 pt-8 text-center">
+<p>&copy; 2026 RiseStore. All rights reserved.</p>
+</div>
+</div>
+</footer>
+
+<script>
+const products = [
+{
+id: 1,
+name: "MacBook Pro 16\"",
+price: 195000,
+originalPrice: 249000,
+discount: 22,
+category: "electronics",
+desc: "Apple M2 Pro chip with 12‑core CPU and 19‑core GPU. 16GB unified memory. 512GB SSD storage. The most powerful MacBook Pro yet.",
+image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&q=80",
+rating: 4.8,
+isNew: false
+},
+{
+id: 2,
+name: "iPhone 14 Pro Max",
+price: 129900,
+originalPrice: 139900,
+discount: 7,
+category: "electronics",
+desc: "6.7-inch Super Retina XDR display with ProMotion. A16 Bionic chip. 48MP Pro camera system with Dynamic Island. 5G enabled.",
+image: "https://images.unsplash.com/photo-1678652197831-2d180705cd2c?w=800&q=80",
+rating: 4.9,
+isNew: true
+},
+{
+id: 3,
+name: "Sony WH-1000XM5",
+price: 26990,
+originalPrice: 34990,
+discount: 23,
+category: "electronics",
+desc: "Industry-leading noise cancelling wireless headphones with premium sound quality and all-day comfort. 30-hour battery life.",
+image: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=800&q=80",
+rating: 4.7,
+isNew: false
+},
+{
+id: 4,
+name: "Samsung 4K Smart TV 55\"",
+price: 54999,
+originalPrice: 74999,
+discount: 27,
+category: "electronics",
+desc: "Crystal UHD 4K display with HDR. Smart TV with built-in Alexa. 55-inch screen with stunning picture quality.",
+image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800&q=80",
+rating: 4.5,
+isNew: false
+},
+{
+id: 5,
+name: "iPad Air 5th Gen",
+price: 59900,
+originalPrice: 69900,
+discount: 14,
+category: "electronics",
+desc: "10.9-inch Liquid Retina display. M1 chip for powerful performance. 256GB storage. Perfect for creativity and productivity.",
+image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=800&q=80",
+rating: 4.7,
+isNew: true
+},
+{
+id: 6,
+name: "Nike Air Jordan 1",
+price: 14995,
+originalPrice: 19995,
+discount: 25,
+category: "fashion",
+desc: "Iconic basketball shoes with classic design. Premium leather construction. Retro style meets modern comfort.",
+image: "https://images.unsplash.com/photo-1556906781-9a412961c28c?w=800&q=80",
+rating: 4.8,
+isNew: false
+},
+{
+id: 7,
+name: "Levi's Denim Jeans",
+price: 3499,
+originalPrice: 4999,
+discount: 30,
+category: "fashion",
+desc: "Classic 501 original fit jeans. 100% cotton denim. Timeless style with superior comfort and durability.",
+image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=800&q=80",
+rating: 4.4,
+isNew: false
+},
+{
+id: 8,
+name: "Adidas Originals Hoodie",
+price: 4999,
+originalPrice: 6999,
+discount: 29,
+category: "fashion",
+desc: "Premium quality cotton blend hoodie. Iconic trefoil logo. Perfect for casual wear with ultimate comfort.",
+image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&q=80",
+rating: 4.6,
+isNew: true
+},
+{
+id: 9,
+name: "Leather Formal Shoes",
+price: 5999,
+originalPrice: 9999,
+discount: 40,
+category: "fashion",
+desc: "Genuine leather formal shoes. Perfect for office and special occasions. Premium Italian design with cushioned insole.",
+image: "https://images.unsplash.com/photo-1614252368154-2659cdb1b4c7?w=800&q=80",
+rating: 4.3,
+isNew: false
+},
+{
+id: 10,
+name: "Women's Designer Handbag",
+price: 8999,
+originalPrice: 14999,
+discount: 40,
+category: "fashion",
+desc: "Elegant designer handbag with premium vegan leather. Spacious interior with multiple compartments. Perfect for daily use.",
+image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+rating: 4.7,
+isNew: true
+},
+{
+id: 11,
+name: "Apple Watch Series 8",
+price: 42900,
+originalPrice: 49900,
+discount: 14,
+category: "accessories",
+desc: "Advanced health features including ECG, blood oxygen, and temperature sensing. Always-On Retina display. Water resistant.",
+image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=800&q=80",
+rating: 4.8,
+isNew: true
+},
+{
+id: 12,
+name: "Ray-Ban Classic Sunglasses",
+price: 8999,
+originalPrice: 12999,
+discount: 31,
+category: "accessories",
+desc: "Iconic Wayfarer design. 100% UV protection. Premium acetate frame with crystal lenses. Timeless style.",
+image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800&q=80",
+rating: 4.6,
+isNew: false
+},
+{
+id: 13,
+name: "Fossil Leather Wallet",
+price: 2499,
+originalPrice: 3999,
+discount: 38,
+category: "accessories",
+desc: "Genuine leather bifold wallet. RFID protection. Multiple card slots and bill compartments. Slim and elegant design.",
+image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80",
+rating: 4.4,
+isNew: false
+},
+{
+id: 14,
+name: "Bose QuietComfort Earbuds",
+price: 19990,
+originalPrice: 24990,
+discount: 20,
+category: "electronics",
+desc: "Premium noise cancelling true wireless earbuds. Exceptional sound quality. IPX4 water resistance. 6-hour battery life.",
+image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&q=80",
+rating: 4.7,
+isNew: true
+},
+{
+id: 15,
+name: "Titan Steel Watch",
+price: 6999,
+originalPrice: 9999,
+discount: 30,
+category: "accessories",
+desc: "Stainless steel analog watch. Water resistant. Scratch-resistant mineral crystal. Perfect blend of style and functionality.",
+image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80",
+rating: 4.5,
+isNew: false
+}
+];
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+let currentProductId = null;
+let currentCategory = 'all';
+let allProducts = [...products];
+
+const productContainer = document.getElementById("productContainer");
+
+function displayProducts(productList) {
+productContainer.innerHTML = "";
+if (productList.length === 0) {
+productContainer.innerHTML = `
+<div class="col-span-full text-center py-16">
+<i class="fas fa-search text-gray-300 text-6xl mb-4"></i>
+<p class="text-gray-500 text-xl">No products found</p>
+</div>
+`;
+return;
+}
+productList.forEach(product => {
+const inWishlist = wishlist.some(w => w.id === product.id);
+productContainer.innerHTML += `
+<div class="bg-white rounded-xl shadow-md overflow-hidden product-card">
+<div class="relative">
+${product.isNew ? '<span class="absolute top-3 left-3 badge-new text-white text-xs px-3 py-1 rounded-full font-semibold z-10">NEW</span>' : ''}
+<span class="absolute top-3 right-3 badge-discount text-white text-xs px-3 py-1 rounded-full font-semibold z-10">${product.discount}% OFF</span>
+<button onclick="toggleWishlistItem(${product.id})" class="absolute top-12 right-3 bg-white rounded-full w-10 h-10 flex items-center justify-center shadow-lg hover:scale-110 transition z-10">
+<i class="${inWishlist ? 'fas' : 'far'} fa-heart ${inWishlist ? 'text-red-500' : 'text-gray-400'}"></i>
+</button>
+<img src="${product.image}" class="w-full h-64 object-cover cursor-pointer hover:scale-105 transition duration-300" 
+onclick="viewProduct(${product.id})" 
+onerror="this.src='https://via.placeholder.com/500x500?text=${encodeURIComponent(product.name)}'">
+</div>
+<div class="p-5">
+<h3 class="text-lg font-bold text-gray-800 mb-2 line-clamp-2 cursor-pointer hover:text-blue-600" onclick="viewProduct(${product.id})">${product.name}</h3>
+<div class="flex items-center mb-2">
+<div class="rating-stars text-sm">
+${generateStars(product.rating)}
+</div>
+<span class="ml-2 text-sm text-gray-500">(${product.rating})</span>
+</div>
+<div class="flex items-baseline mb-3">
+<span class="text-2xl font-bold text-gray-800">₹${product.price.toLocaleString()}</span>
+<span class="ml-2 text-sm text-gray-400 line-through">₹${product.originalPrice.toLocaleString()}</span>
+</div>
+<div class="flex space-x-2">
+<button onclick="addToCart(${product.id})" 
+class="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-2.5 rounded-lg font-semibold hover:shadow-lg transition flex items-center justify-center">
+<i class="fas fa-shopping-cart mr-2"></i> Add
+</button>
+<button onclick="viewProduct(${product.id})" 
+class="flex-1 bg-gray-100 text-gray-700 px-4 py-2.5 rounded-lg font-semibold hover:bg-gray-200 transition">
+<i class="fas fa-eye mr-2"></i> View
+</button>
+</div>
+</div>
+</div>
+`;
+});
+}
+
+function generateStars(rating) {
+let stars = '';
+for (let i = 1; i <= 5; i++) {
+if (i <= Math.floor(rating)) {
+stars += '<i class="fas fa-star"></i>';
+} else if (i - rating < 1) {
+stars += '<i class="fas fa-star-half-alt"></i>';
+} else {
+stars += '<i class="far fa-star"></i>';
+}
+}
+return stars;
+}
+
+displayProducts(products);
+
+function filterProducts(category) {
+currentCategory = category;
+if (category === "all") {
+allProducts = [...products];
+} else {
+allProducts = products.filter(p => p.category === category);
+}
+displayProducts(allProducts);
+// Update active category button
+document.querySelectorAll('.category-btn').forEach(btn => {
+btn.classList.remove('active-category');
+});
+event.target.closest('.category-btn').classList.add('active-category');
+// Scroll to products
+window.scrollTo({ top: 600, behavior: 'smooth' });
+}
+
+function searchProducts() {
+const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+const filtered = allProducts.filter(p => 
+p.name.toLowerCase().includes(searchTerm) || 
+p.desc.toLowerCase().includes(searchTerm)
+);
+displayProducts(filtered);
+}
+
+function sortProducts(sortType) {
+let sorted = [...allProducts];
+if (sortType === 'price-low') {
+sorted.sort((a, b) => a.price - b.price);
+} else if (sortType === 'price-high') {
+sorted.sort((a, b) => b.price - a.price);
+} else if (sortType === 'name') {
+sorted.sort((a, b) => a.name.localeCompare(b.name));
+}
+displayProducts(sorted);
+}
+
+function viewProduct(id) {
+const product = products.find(p => p.id === id);
+currentProductId = id;
+document.getElementById("productModal").classList.remove("hidden");
+document.getElementById("modalImage").src = product.image;
+document.getElementById("modalImage").onerror = function() {
+this.src = `https://via.placeholder.com/500x500?text=${encodeURIComponent(product.name)}`;
+};
+document.getElementById("modalName").innerText = product.name;
+document.getElementById("modalPrice").innerText = "₹" + product.price.toLocaleString();
+document.getElementById("modalOriginalPrice").innerText = product.originalPrice.toLocaleString();
+document.getElementById("modalDiscount").innerText = product.discount;
+document.getElementById("modalDesc").innerText = product.desc;
+document.getElementById("modalAddCart").onclick = () => {
+addToCart(id);
+closeModal();
+};
+}
+
+function closeModal() {
+document.getElementById("productModal").classList.add("hidden");
+}
+
+function showNotification(message, type = 'success') {
+const notification = document.createElement('div');
+notification.className = `fixed top-20 right-4 px-6 py-4 rounded-lg shadow-xl text-white z-50 transform transition-all duration-300 ${
+type === 'success' ? 'bg-green-500' : 'bg-red-500'
+}`;
+notification.innerHTML = `
+<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'} mr-2"></i>
+${message}
+`;
+document.body.appendChild(notification);
+setTimeout(() => {
+notification.style.transform = 'translateX(400px)';
+setTimeout(() => notification.remove(), 300);
+}, 2000);
+}
+
+function addToCart(id) {
+const product = products.find(p => p.id === id);
+const item = cart.find(p => p.id === id);
+if (item) {
+item.qty++;
+} else {
+cart.push({ ...product, qty: 1 });
+}
+localStorage.setItem("cart", JSON.stringify(cart));
+updateCart();
+showNotification(`${product.name} added to cart!`);
+}
+
+function removeFromCart(id) {
+cart = cart.filter(item => item.id !== id);
+localStorage.setItem("cart", JSON.stringify(cart));
+updateCart();
+showNotification('Item removed from cart', 'success');
+}
+
+function updateQuantity(id, change) {
+const item = cart.find(p => p.id === id);
+if (item) {
+item.qty += change;
+if (item.qty <= 0) {
+removeFromCart(id);
+} else {
+localStorage.setItem("cart", JSON.stringify(cart));
+updateCart();
+}
+}
+}
+
+function clearCart() {
+if (cart.length === 0) {
+showNotification('Cart is already empty', 'error');
+return;
+}
+if (confirm('Are you sure you want to clear the cart?')) {
+cart = [];
+localStorage.setItem("cart", JSON.stringify(cart));
+updateCart();
+showNotification('Cart cleared successfully');
+}
+}
+
+function updateCart() {
+const cartCountElements = document.querySelectorAll("#cartCount");
+cartCountElements.forEach(el => {
+el.innerText = cart.reduce((sum, item) => sum + item.qty, 0);
+});
+const cartItems = document.getElementById("cartItems");
+if (cart.length === 0) {
+cartItems.innerHTML = `
+<div class="text-center py-12">
+<i class="fas fa-shopping-cart text-gray-300 text-6xl mb-4"></i>
+<p class="text-gray-500 text-lg">Your cart is empty</p>
+<button onclick="closeCart()" class="mt-4 text-blue-600 font-semibold">Continue Shopping</button>
+</div>
+`;
+document.getElementById("totalPrice").innerText = "0";
+document.getElementById("subtotalPrice").innerText = "0";
+return;
+}
+cartItems.innerHTML = "";
+let total = 0;
+cart.forEach(item => {
+total += item.price * item.qty;
+cartItems.innerHTML += `
+<div class="flex items-center space-x-4 border-b pb-4 mb-4">
+<img src="${item.image}" class="w-20 h-20 object-cover rounded-lg" onerror="this.src='https://via.placeholder.com/100'">
+<div class="flex-1">
+<h3 class="font-bold text-gray-800">${item.name}</h3>
+<p class="text-green-600 font-semibold">₹${item.price.toLocaleString()}</p>
+<div class="flex items-center mt-2 space-x-3">
+<button onclick="updateQuantity(${item.id}, -1)" 
+class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center hover:bg-gray-300 transition">
+<i class="fas fa-minus text-xs"></i>
+</button>
+<span class="font-semibold text-lg">${item.qty}</span>
+<button onclick="updateQuantity(${item.id}, 1)" 
+class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+<i class="fas fa-plus text-xs"></i>
+</button>
+</div>
+</div>
+<button onclick="removeFromCart(${item.id})" 
+class="text-red-500 hover:text-red-700">
+<i class="fas fa-trash"></i>
+</button>
+</div>
+`;
+});
+document.getElementById("totalPrice").innerText = total.toLocaleString();
+document.getElementById("subtotalPrice").innerText = total.toLocaleString();
+}
+
+function openCart() {
+document.getElementById("cartSidebar").classList.remove("hidden");
+document.getElementById("cartSidebar").classList.add("cart-slide-in");
+updateCart();
+}
+
+function closeCart() {
+document.getElementById("cartSidebar").classList.add("hidden");
+}
+
+function toggleWishlistItem(id) {
+const product = products.find(p => p.id === id);
+const index = wishlist.findIndex(w => w.id === id);
+if (index > -1) {
+wishlist.splice(index, 1);
+showNotification(`${product.name} removed from wishlist`, 'success');
+} else {
+wishlist.push(product);
+showNotification(`${product.name} added to wishlist!`);
+}
+localStorage.setItem("wishlist", JSON.stringify(wishlist));
+updateWishlist();
+displayProducts(allProducts);
+}
+
+function toggleWishlist() {
+    window.location.href = "wishlist.html";
+}
+
+function updateWishlist() {
+document.getElementById("wishlistCount").innerText = wishlist.length;
+}
+
+function goToAccount() {
+    window.location.href = "account.html";
+}
+
+// Initialize
+updateCart();
+updateWishlist();
+
+// Close modal on outside click
+document.getElementById('productModal').addEventListener('click', function(e) {
+if (e.target === this) {
+closeModal();
+}
+});
+
+// Close cart on outside click
+document.getElementById('cartSidebar').addEventListener('click', function(e) {
+if (e.target === this) {
+closeCart();
+}
+});
+</script>
+
+</body>
+</html>

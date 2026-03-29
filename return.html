@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Return Details - RiseStore</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Glass Card */
+.glass-card {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px;
+    transition: 0.3s;
+}
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* Status Badge */
+.status-badge {
+    background: linear-gradient(135deg, #22c55e, #4ade80);
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-weight: bold;
+    color: white;
+    animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); }
+    100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+}
+
+/* Progress Bar */
+.progress-bar {
+    height: 10px;
+    border-radius: 10px;
+    background: #334155;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    width: 60%;
+    background: linear-gradient(90deg, #6366f1, #22c55e);
+    transition: width 0.5s;
+}
+
+/* Info Box */
+.info-box {
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 10px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body class="text-white">
+
+<!-- HOME BUTTON -->
+<button onclick="goHome()" 
+class="fixed top-5 right-5 bg-white text-black px-4 py-2 rounded-full shadow hover:bg-gray-200">
+🏠 Home
+</button>
+
+<div class="container mx-auto px-4 py-10">
+
+<h1 class="text-4xl font-bold text-center mb-10">
+🔄 Return & Refund Details
+</h1>
+
+<div class="grid md:grid-cols-2 gap-8">
+
+<!-- LEFT SIDE -->
+<div class="glass-card">
+
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-2xl font-semibold">Order Summary</h2>
+<span class="status-badge" id="statusText">In Progress</span>
+</div>
+
+<p><strong>Order ID:</strong> #RS12345</p>
+<p><strong>Tracking ID:</strong> RTN987654321</p>
+<p><strong>Product:</strong> Wireless Headphones</p>
+<p><strong>Reason:</strong> Damaged Product</p>
+<p><strong>Refund Method:</strong> UPI / Bank</p>
+
+<!-- Progress -->
+<div class="mt-4">
+<p class="text-sm mb-1">Return Progress</p>
+<div class="progress-bar">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+</div>
+
+<!-- Extra Info -->
+<div class="info-box bg-green-500/20 mt-4">
+💰 Refund Amount: <strong>₹2,499</strong>
+</div>
+
+<div class="info-box bg-blue-500/20">
+🚚 Pickup Agent: <strong>Ravi Kumar</strong>
+</div>
+
+<div class="info-box bg-yellow-500/20">
+📅 Pickup Date: <strong>Tomorrow, 10 AM - 2 PM</strong>
+</div>
+
+<div class="info-box bg-purple-500/20">
+📦 Warehouse: <strong>Chennai Hub</strong>
+</div>
+
+<div class="info-box bg-pink-500/20">
+📞 Support: <strong>+91 98765 43210</strong>
+</div>
+
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="glass-card">
+
+<h2 class="text-2xl mb-6 text-center">Live Return Updates</h2>
+
+<div id="updates" class="space-y-4">
+
+<div class="p-3 bg-green-500/20 rounded">
+✔ Request Submitted - Just now
+</div>
+
+<div class="p-3 bg-blue-500/20 rounded">
+📦 Pickup Scheduled - Today
+</div>
+
+<div class="p-3 bg-yellow-500/20 rounded">
+🚚 Agent Assigned - 5 mins ago
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// Simulated real-time updates
+let progress = 60;
+let step = 0;
+
+const updates = [
+"📦 Item Picked Up - Just now",
+"🔍 Quality Check Started",
+"💰 Refund Approved",
+"✅ Refund Completed"
+];
+
+function updateStatus() {
+    if (step < updates.length) {
+        const div = document.createElement("div");
+        div.className = "p-3 bg-green-500/20 rounded";
+        div.innerText = updates[step];
+
+        document.getElementById("updates").appendChild(div);
+
+        progress += 10;
+        document.getElementById("progressFill").style.width = progress + "%";
+
+        if (progress >= 100) {
+            document.getElementById("statusText").innerText = "Completed";
+        }
+
+        step++;
+    }
+}
+
+// Run every 4 sec
+setInterval(updateStatus, 4000);
+
+// Home button
+function goHome() {
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html> 

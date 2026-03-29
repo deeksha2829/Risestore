@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help Center - RiseStore</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Glass card */
+.glass {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 25px;
+    transition: 0.3s;
+}
+.glass:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+/* Search */
+.search-box input {
+    border-radius: 50px;
+    padding: 12px 20px;
+}
+
+/* FAQ */
+.faq-item {
+    cursor: pointer;
+}
+.faq-content {
+    display: none;
+}
+
+/* Button */
+.btn-gradient {
+    background: linear-gradient(135deg, #6366f1, #22c55e);
+    color: white;
+}
+</style>
+</head>
+
+<body class="text-white">
+
+<!-- HOME BUTTON -->
+<button onclick="goHome()" 
+class="fixed top-5 right-5 bg-white text-black px-4 py-2 rounded-full shadow hover:bg-gray-200">
+🏠 Home
+</button>
+
+<div class="container mx-auto px-4 py-10">
+
+<!-- HEADER -->
+<div class="text-center mb-10">
+<h1 class="text-4xl font-bold mb-3">💬 Help Center</h1>
+<p class="text-gray-300">Find answers, track issues, and get support instantly</p>
+</div>
+
+<!-- SEARCH -->
+<div class="search-box max-w-xl mx-auto mb-10">
+<input type="text" id="searchInput" onkeyup="searchFAQ()" 
+placeholder="Search for help (orders, refund, payment...)" 
+class="w-full text-black">
+</div>
+
+<!-- QUICK HELP -->
+<div class="grid md:grid-cols-4 gap-6 mb-10">
+
+<div class="glass text-center">
+<i class="fas fa-box text-3xl text-blue-400 mb-3"></i>
+<h4 class="font-bold">Orders</h4>
+<p class="text-sm text-gray-300">Track & manage orders</p>
+</div>
+
+<div class="glass text-center">
+<i class="fas fa-undo text-3xl text-green-400 mb-3"></i>
+<h4 class="font-bold">Returns</h4>
+<p class="text-sm text-gray-300">Easy returns & refunds</p>
+</div>
+
+<div class="glass text-center">
+<i class="fas fa-credit-card text-3xl text-yellow-400 mb-3"></i>
+<h4 class="font-bold">Payments</h4>
+<p class="text-sm text-gray-300">Secure transactions</p>
+</div>
+
+<div class="glass text-center">
+<i class="fas fa-headset text-3xl text-pink-400 mb-3"></i>
+<h4 class="font-bold">Support</h4>
+<p class="text-sm text-gray-300">24/7 customer help</p>
+</div>
+
+</div>
+
+<!-- FAQ -->
+<div class="glass mb-10">
+<h2 class="text-2xl mb-6 text-center">❓ Frequently Asked Questions</h2>
+
+<div id="faqList" class="space-y-4">
+
+<div class="faq-item" onclick="toggleFAQ(this)">
+<p class="font-semibold">Where is my order?</p>
+<div class="faq-content text-gray-300 mt-2">You can track your order in "My Orders" section.</div>
+</div>
+
+<div class="faq-item" onclick="toggleFAQ(this)">
+<p class="font-semibold">How do I request a refund?</p>
+<div class="faq-content text-gray-300 mt-2">Go to Returns page and submit a request easily.</div>
+</div>
+
+<div class="faq-item" onclick="toggleFAQ(this)">
+<p class="font-semibold">What payment methods are supported?</p>
+<div class="faq-content text-gray-300 mt-2">We support UPI, Debit/Credit Cards, and COD.</div>
+</div>
+
+<div class="faq-item" onclick="toggleFAQ(this)">
+<p class="font-semibold">How long does delivery take?</p>
+<div class="faq-content text-gray-300 mt-2">Usually 3–7 business days.</div>
+</div>
+
+<div class="faq-item" onclick="toggleFAQ(this)">
+<p class="font-semibold">Can I cancel my order?</p>
+<div class="faq-content text-gray-300 mt-2">Yes, before shipping from your account page.</div>
+</div>
+
+</div>
+</div>
+
+<!-- CONTACT FORM -->
+<div class="glass">
+<h2 class="text-2xl mb-6 text-center">📩 Contact Support</h2>
+
+<form onsubmit="submitForm(event)" class="space-y-4">
+
+<input type="text" placeholder="Full Name" required class="w-full text-black p-3 rounded">
+
+<input type="email" placeholder="Email Address" required class="w-full text-black p-3 rounded">
+
+<select class="w-full text-black p-3 rounded" required>
+<option value="">Select Issue Type</option>
+<option>Order Issue</option>
+<option>Payment Issue</option>
+<option>Return/Refund</option>
+<option>Account Problem</option>
+</select>
+
+<textarea rows="4" placeholder="Describe your issue..." required class="w-full text-black p-3 rounded"></textarea>
+
+<button class="btn-gradient px-6 py-3 rounded w-full font-bold">
+Submit Request
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+// FAQ toggle
+function toggleFAQ(element) {
+    const content = element.querySelector(".faq-content");
+    content.style.display = content.style.display === "block" ? "none" : "block";
+}
+
+// Search FAQ
+function searchFAQ() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    const items = document.querySelectorAll("#faqList .faq-item");
+
+    items.forEach(item => {
+        const text = item.innerText.toLowerCase();
+        item.style.display = text.includes(input) ? "block" : "none";
+    });
+}
+
+// Form submit
+function submitForm(e) {
+    e.preventDefault();
+    alert("Your request has been submitted successfully!");
+}
+
+// Home button
+function goHome() {
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

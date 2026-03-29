@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+    background: linear-gradient(135deg, #1e3c72, #2a5298, #6a11cb);
+}
+
+/* Glass effect */
+.glass {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    transition: 0.3s;
+}
+.glass:hover {
+    transform: translateY(-5px);
+}
+
+/* Timeline */
+.timeline div {
+    position: relative;
+    padding-left: 25px;
+}
+.timeline div::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    background: #4ade80;
+    border-radius: 50%;
+}
+.timeline div::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 20px;
+    width: 2px;
+    height: 20px;
+    background: #ccc;
+}
+.timeline div:last-child::after {
+    display: none;
+}
+</style>
+</head>
+
+<body class="text-white">
+
+<!-- HEADER -->
+<div class="flex justify-between items-center p-6">
+<h1 class="text-3xl font-bold">My Account 👤</h1>
+<button onclick="window.location.href='index.html'" 
+class="bg-white text-black px-4 py-2 rounded-full shadow hover:scale-105">
+🏠 Home
+</button>
+</div>
+
+<div class="container mx-auto px-4 grid md:grid-cols-3 gap-6">
+
+<!-- PROFILE -->
+<div class="glass p-6 text-center">
+<div class="relative w-32 h-32 mx-auto mb-4">
+<img id="profilePreview" class="w-full h-full rounded-full object-cover border-4 border-white" src="">
+<input type="file" onchange="uploadImage(event)" class="absolute inset-0 opacity-0 cursor-pointer">
+</div>
+
+<button onclick="removeImage()" class="text-red-400 text-sm mb-3">Remove Photo</button>
+
+<input id="name" placeholder="Full Name" class="w-full p-2 mb-2 rounded text-black">
+<input id="email" placeholder="Email" class="w-full p-2 mb-2 rounded text-black">
+<input id="phone" placeholder="Phone" class="w-full p-2 mb-2 rounded text-black">
+
+<button onclick="saveProfile()" 
+class="bg-green-500 w-full py-2 rounded hover:bg-green-600">
+Save Profile
+</button>
+</div>
+
+<!-- ORDERS -->
+<div class="glass p-6">
+<h2 class="text-xl font-bold mb-4">Orders 🚚</h2>
+
+<div class="space-y-4">
+
+<!-- ORDER ITEM -->
+<div class="bg-white/10 p-3 rounded">
+<p class="font-semibold">#RS101 - Delivered</p>
+<div class="timeline text-sm mt-2">
+<div>Order Placed</div>
+<div>Shipped</div>
+<div>Out for Delivery</div>
+<div>Delivered ✅</div>
+</div>
+</div>
+
+<div class="bg-white/10 p-3 rounded">
+<p class="font-semibold">#RS102 - Shipped</p>
+<div class="timeline text-sm mt-2">
+<div>Order Placed</div>
+<div>Shipped 🚚</div>
+</div>
+</div>
+
+<div class="bg-white/10 p-3 rounded">
+<p class="font-semibold">#RS103 - Processing</p>
+<div class="timeline text-sm mt-2">
+<div>Order Placed</div>
+</div>
+</div>
+
+<div class="bg-white/10 p-3 rounded">
+<p class="font-semibold">#RS104 - Delivered</p>
+<div class="timeline text-sm mt-2">
+<div>Order Placed</div>
+<div>Shipped</div>
+<div>Delivered ✅</div>
+</div>
+</div>
+
+<div class="bg-white/10 p-3 rounded">
+<p class="font-semibold">#RS105 - Cancelled</p>
+<p class="text-red-400 text-sm">Order Cancelled ❌</p>
+</div>
+
+</div>
+</div>
+
+<!-- PAYMENTS -->
+<div class="glass p-6">
+<h2 class="text-xl font-bold mb-4">Payment History 💳</h2>
+
+<div class="space-y-3">
+
+<div class="bg-white/10 p-3 rounded flex justify-between">
+<span>₹195000</span>
+<span class="text-green-400">Success</span>
+</div>
+
+<div class="bg-white/10 p-3 rounded flex justify-between">
+<span>₹129900</span>
+<span class="text-green-400">Success</span>
+</div>
+
+<div class="bg-white/10 p-3 rounded flex justify-between">
+<span>₹26990</span>
+<span class="text-yellow-300">Pending</span>
+</div>
+
+<div class="bg-white/10 p-3 rounded flex justify-between">
+<span>₹59900</span>
+<span class="text-green-400">Success</span>
+</div>
+
+<div class="bg-white/10 p-3 rounded flex justify-between">
+<span>₹8999</span>
+<span class="text-red-400">Failed</span>
+</div>
+
+</div>
+</div>
+
+<!-- WISHLIST -->
+<div class="glass p-6 text-center">
+<h2 class="text-xl font-bold">Wishlist ❤️</h2>
+<p id="wishlistCount">0 items</p>
+<button onclick="window.location.href='wishlist.html'" 
+class="bg-pink-500 px-4 py-2 mt-3 rounded hover:bg-pink-600">
+View Wishlist
+</button>
+</div>
+
+<!-- ADDRESS -->
+<div class="glass p-6">
+<h2 class="text-xl font-bold mb-2">Address Book 📍</h2>
+<textarea id="address" class="w-full p-2 rounded text-black" placeholder="Enter address"></textarea>
+<button onclick="saveAddress()" 
+class="bg-blue-500 mt-2 px-4 py-2 rounded w-full hover:bg-blue-600">
+Save Address
+</button>
+</div>
+
+<!-- LOGOUT -->
+<div class="glass p-6 text-center">
+<h2 class="text-xl font-bold mb-3">Account Actions 🔐</h2>
+<button onclick="logout()" 
+class="bg-red-500 px-6 py-2 rounded hover:bg-red-600">
+Logout
+</button>
+</div>
+
+</div>
+
+<script>
+// PROFILE IMAGE
+function uploadImage(e){
+const file = e.target.files[0];
+const reader = new FileReader();
+reader.onload = () => {
+localStorage.setItem("profilePic", reader.result);
+document.getElementById("profilePreview").src = reader.result;
+}
+reader.readAsDataURL(file);
+}
+
+function removeImage(){
+localStorage.removeItem("profilePic");
+document.getElementById("profilePreview").src = "";
+}
+
+// SAVE PROFILE
+function saveProfile(){
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let phone = document.getElementById("phone").value;
+
+if(!name || !email || !phone){
+alert("Fill all fields!");
+return;
+}
+
+localStorage.setItem("user", JSON.stringify({name,email,phone}));
+alert("Profile Saved!");
+}
+
+// ADDRESS
+function saveAddress(){
+let address = document.getElementById("address").value;
+localStorage.setItem("address", address);
+alert("Address Saved!");
+}
+
+// LOGOUT
+function logout(){
+localStorage.clear();
+alert("Logged Out");
+location.reload();
+}
+
+// LOAD DATA
+window.onload = () => {
+let user = JSON.parse(localStorage.getItem("user"));
+if(user){
+document.getElementById("name").value = user.name;
+document.getElementById("email").value = user.email;
+document.getElementById("phone").value = user.phone;
+}
+
+let pic = localStorage.getItem("profilePic");
+if(pic) document.getElementById("profilePreview").src = pic;
+
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+document.getElementById("wishlistCount").innerText = wishlist.length + " items";
+}
+</script>
+
+</body>
+</html>

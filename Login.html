@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* HOME BUTTON */
+.home-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+.home-btn:hover { transform: scale(1.1); }
+
+/* Floating background */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    animation: float 8s infinite ease-in-out;
+}
+body::after {
+    width: 300px;
+    height: 300px;
+    bottom: 10%;
+    right: 10%;
+    animation-delay: 2s;
+}
+@keyframes float {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-40px); }
+}
+
+/* Card */
+.login-container {
+    backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 40px;
+    width: 350px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    text-align: center;
+    transform-style: preserve-3d;
+    transition: 0.5s;
+}
+.login-container:hover {
+    transform: rotateY(10deg) rotateX(5deg) scale(1.03);
+}
+
+.login-container h2 {
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.input-box {
+    position: relative;
+    margin: 20px 0;
+}
+
+/* ✅ UPDATED INPUT STYLE */
+.input-box input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.25); /* slightly brighter */
+    color: #ffffff; /* strong white text */
+    font-size: 15px;
+}
+
+/* ✅ PLACEHOLDER FIX */
+.input-box input::placeholder {
+    color: rgba(255,255,255,0.85); /* brighter placeholder */
+    font-weight: 500;
+}
+
+.eye-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #fff;
+}
+
+/* Toggle */
+.toggle-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: -10px;
+    margin-bottom: 10px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.switch {
+    position: relative;
+    width: 45px;
+    height: 24px;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    background: #ccc;
+    border-radius: 34px;
+    top: 0; left: 0; right: 0; bottom: 0;
+    transition: 0.4s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.4s;
+}
+
+input:checked + .slider {
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+}
+
+input:checked + .slider::before {
+    transform: translateX(21px);
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    background: linear-gradient(45deg, #ff6a00, #ee0979);
+    color: white;
+    cursor: pointer;
+}
+
+/* Links */
+.link { margin-top: 10px; color: #fff; }
+.link a { color: gold; }
+.forgot { margin-top: 10px; color: #fff; cursor: pointer; }
+
+/* Popup */
+.popup {
+    position: fixed;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+.popup-content {
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="home-btn">🏠 Home</a>
+
+<div class="login-container">
+    <h2>Welcome Back</h2>
+
+    <div class="input-box">
+        <input type="text" id="name" placeholder="Enter your name">
+    </div>
+
+    <div class="input-box">
+        <input type="email" id="email" placeholder="Enter your email">
+    </div>
+
+    <div class="input-box">
+        <input type="password" id="password" placeholder="Enter your password">
+        <span class="eye-icon" onclick="togglePassword()">👁️</span>
+    </div>
+
+    <div class="toggle-container">
+        <span>Remember Me</span>
+        <label class="switch">
+            <input type="checkbox" id="rememberMe">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <button onclick="validateLogin()">Login</button>
+
+    <div class="forgot" onclick="openPopup()">Forgot Password?</div>
+
+    <div class="link">
+        New user? <a href="Signup.html">Create Account</a>
+    </div>
+</div>
+
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h3>Reset Password</h3>
+        <input type="email" id="resetEmail" placeholder="Enter email"><br><br>
+        <button onclick="resetPassword()">Send</button>
+        <button onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+<script>
+function togglePassword(){
+    let p=document.getElementById("password");
+    p.type=p.type==="password"?"text":"password";
+}
+
+window.onload=function(){
+    let e=localStorage.getItem("rememberEmail");
+    let p=localStorage.getItem("rememberPassword");
+    if(e&&p){
+        email.value=e;
+        password.value=p;
+        rememberMe.checked=true;
+    }
+};
+
+function validateLogin(){
+    let email=document.getElementById("email").value;
+    let pass=document.getElementById("password").value;
+    let remember=document.getElementById("rememberMe").checked;
+
+    if(email==="test@gmail.com" && pass==="123456"){
+        if(remember){
+            localStorage.setItem("rememberEmail",email);
+            localStorage.setItem("rememberPassword",pass);
+        } else {
+            localStorage.clear();
+        }
+        alert("Login Successful ✅");
+    } else {
+        alert("Invalid ❌");
+    }
+}
+
+function openPopup(){ popup.style.display="flex"; }
+function closePopup(){ popup.style.display="none"; }
+function resetPassword(){
+    alert("Reset link sent 📩");
+    closePopup();
+}
+</script>
+
+</body>
+</html>
